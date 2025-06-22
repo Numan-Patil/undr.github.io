@@ -1,0 +1,35 @@
+<svg width="800" height="450" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="450" fill="#d6e5ff" />
+  
+  <!-- Nodes -->
+  <circle cx="200" cy="150" r="30" fill="#ff3b5c" />
+  <circle cx="400" cy="100" r="30" fill="#ff3b5c" />
+  <circle cx="600" cy="150" r="30" fill="#ff3b5c" />
+  
+  <circle cx="200" cy="225" r="30" fill="#ff3b5c" />
+  <circle cx="400" cy="225" r="30" fill="#ff3b5c" />
+  <circle cx="600" cy="225" r="30" fill="#ff3b5c" />
+  
+  <circle cx="300" cy="350" r="30" fill="#ff3b5c" />
+  <circle cx="500" cy="350" r="30" fill="#ff3b5c" />
+  
+  <!-- Connections -->
+  <line x1="200" y1="150" x2="400" y2="100" stroke="#333" stroke-width="3" />
+  <line x1="400" y1="100" x2="600" y2="150" stroke="#333" stroke-width="3" />
+  
+  <line x1="200" y1="150" x2="200" y2="225" stroke="#333" stroke-width="3" />
+  <line x1="400" y1="100" x2="400" y2="225" stroke="#333" stroke-width="3" />
+  <line x1="600" y1="150" x2="600" y2="225" stroke="#333" stroke-width="3" />
+  
+  <line x1="200" y1="225" x2="300" y2="350" stroke="#333" stroke-width="3" />
+  <line x1="400" y1="225" x2="300" y2="350" stroke="#333" stroke-width="3" />
+  <line x1="400" y1="225" x2="500" y2="350" stroke="#333" stroke-width="3" />
+  <line x1="600" y1="225" x2="500" y2="350" stroke="#333" stroke-width="3" />
+  
+  <line x1="200" y1="150" x2="400" y2="225" stroke="#333" stroke-width="3" opacity="0.5" />
+  <line x1="400" y1="100" x2="600" y2="225" stroke="#333" stroke-width="3" opacity="0.5" />
+  <line x1="200" y1="225" x2="500" y2="350" stroke="#333" stroke-width="3" opacity="0.5" />
+  <line x1="600" y1="225" x2="300" y2="350" stroke="#333" stroke-width="3" opacity="0.5" />
+  
+  <text x="400" y="400" font-family="Atkinson Hyperlegible, sans-serif" font-size="24" text-anchor="middle" fill="#333">Neural Network Visualization</text>
+</svg>

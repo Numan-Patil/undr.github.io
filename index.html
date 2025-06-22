@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undrstanding</title>
+  <link rel="icon" type="image/svg+xml" href="assets/undrlogo.svg">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1D1616">
+  <meta name="description" content="A comprehensive learning platform for AI and technology education">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Undrstanding">
+  <link rel="apple-touch-icon" href="assets/undrlogo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="menu-button" id="menuButton">
+      <div class="menu-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1>Undrstanding</h1>
+    <p class="subtitle">Hello Humans ! Never Ignore Kindness , Have Amazing Thoughts</p>
+
+    <div class="button-container">
+      <button id="startLearningBtn" class="start-button">Start Learning</button>
+      <div id="searchContainer" class="search-container hidden search-container-animation">
+        <input type="text" placeholder="Search Something Amazing..." id="searchInput">
+        <div id="search-suggestions" class="search-suggestions"></div>
+        <button class="search-button" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="position: relative; display: block; margin: 0; line-height: 0;">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <div class="bottom-image">
+    <img src="assets/bottom-image.svg" alt="Bottom wave with brain illustration">
+  </div>
+
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2>Menu</h2>
+      <button id="closeMenu" class="close-button">×</button>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="learning.html">Learning</a></li>
+        <li><a href="quizzes.html">Quizzes</a></li>
+        <li><a href="labs.html">Labs</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="undrverse.html">UndrVerse</a></li>
+        <li><a href="settings.html">Settings</a></li>
+      </ul>
+    </nav>
+    <div class="auth-buttons">
+      <a href="login.html" class="auth-btn login-btn">Login / Sign Up</a>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <script>
+    // Register service worker for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(registration => console.log('SW registered'))
+          .catch(error => console.log('SW registration failed'));
+      });
+    }
+  </script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="animations.js"></script>
+</body>
+</html>

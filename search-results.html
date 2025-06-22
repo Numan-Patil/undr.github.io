@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/undrlogo.svg">
+  <title>Search Results - Undrstanding</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="content-pages.css">
+  <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+  <header>
+    <div class="menu-button" id="menuButton">
+      <div class="menu-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+    <a href="index.html" class="logo-link">
+      <img src="assets/undrlogo.svg" alt="Undrstanding Logo">
+      Undrstanding
+    </a>
+  </header>
+
+  <main class="content-page search-page">
+    <div class="page-header">
+      <h1>Search Results</h1>
+      <div class="search-form">
+        <div class="search-input-wrapper">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="search-input" placeholder="Search topics, concepts, skills...">
+          <button class="clear-search" id="clear-search">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+          <div id="search-suggestions" class="search-suggestions"></div>
+        </div>
+        <button id="search-button" class="btn btn-primary">
+          Search
+        </button>
+      </div>
+      <div class="search-info">
+        <p id="search-stats">Showing <span id="result-count">0</span> results for "<span id="search-query"></span>"</p>
+      </div>
+    </div>
+    
+    <div class="search-content">
+      <div class="search-sidebar">
+        <div class="filter-section">
+          <h3>Filter Results</h3>
+          
+          <div class="filter-group">
+            <h4>Content Type</h4>
+            <div class="filter-options">
+              <label class="filter-option">
+                <input type="checkbox" value="course" class="type-filter" checked>
+                <span class="checkmark"></span>
+                <span class="filter-label">Courses</span>
+                <span class="filter-count" id="course-count">0</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" value="quiz" class="type-filter" checked>
+                <span class="checkmark"></span>
+                <span class="filter-label">Quizzes</span>
+                <span class="filter-count" id="quiz-count">0</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" value="lab" class="type-filter" checked>
+                <span class="checkmark"></span>
+                <span class="filter-label">Labs</span>
+                <span class="filter-count" id="lab-count">0</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" value="resource" class="type-filter" checked>
+                <span class="checkmark"></span>
+                <span class="filter-label">Resources</span>
+                <span class="filter-count" id="resource-count">0</span>
+              </label>
+            </div>
+          </div>
+          
+          <div class="filter-group">
+            <h4>Difficulty Level</h4>
+            <div class="filter-options">
+              <label class="filter-option">
+                <input type="checkbox" value="Beginner" class="level-filter" checked>
+                <span class="checkmark"></span>
+                <span class="filter-label">Beginner</span>
+                <span class="filter-count" id="beginner-count">0</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" value="Intermediate" class="level-filter" checked>
+                <span class="checkmark"></span>
+                <span class="filter-label">Intermediate</span>
+                <span class="filter-count" id="intermediate-count">0</span>
+              </label>
+              <label class="filter-option">
+                <input type="checkbox" value="Advanced" class="level-filter" checked>
+                <span class="checkmark"></span>
+                <span class="filter-label">Advanced</span>
+                <span class="filter-count" id="advanced-count">0</span>
+              </label>
+            </div>
+          </div>
+          
+          <button id="clear-filters" class="btn btn-outline">Reset Filters</button>
+        </div>
+      </div>
+      
+      <div class="search-results-wrapper">
+        <div class="mobile-filter-toggle">
+          <button id="toggle-filters" class="btn btn-small">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+            Filters
+          </button>
+        </div>
+        
+        <div id="search-results" class="search-results-container">
+          <!-- Search results will be populated here via JavaScript -->
+          <div class="loading">
+            <div class="spinner"></div>
+            <p>Searching...</p>
+          </div>
+        </div>
+        
+        <div id="no-results" class="no-results" style="display: none;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+          <h2>No results found</h2>
+          <p>We couldn't find any matches for "<span id="no-results-query"></span>"</p>
+          <p>Try checking your spelling or using more general terms.</p>
+          <button id="reset-search" class="btn btn-primary">Reset Search</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h2>Menu</h2>
+      <button id="closeMenu" class="close-button">×</button>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="learning.html">Learning</a></li>
+        <li><a href="quizzes.html">Quizzes</a></li>
+        <li><a href="labs.html">Labs</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="undrverse.html">UndrVerse</a></li>
+        <li><a href="settings.html">Settings</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="search.js"></script>
+  <script src="animations.js"></script>
+</body>
+</html>
